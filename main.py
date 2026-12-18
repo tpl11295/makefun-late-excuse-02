@@ -10,6 +10,7 @@ TEXT = "I stopped to help a man carry a wedding cake up six flights of stairs. T
 assert "\n" not in TEXT, "entry must be a single line"
 assert 1 <= len(TEXT) <= 160, f"entry must be 1-160 chars, got {len(TEXT)}"
 assert TEXT.endswith("My punctuality did not."), "entry must keep the cake setup and its parallel payoff"
+assert not any(w in TEXT.lower() for w in ("traffic", "alarm", "overslept", "broke down")), "entry must dodge the four cliches"
 
 out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 os.makedirs(out_dir, exist_ok=True)
